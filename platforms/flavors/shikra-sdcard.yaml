@@ -6,6 +6,6 @@ storage:
   - type: emmc
     grow-last-partition: true
     partitions:
-      - include: _common/shikra-firmware.yaml
-      - include: _common/shikra-cdt.yaml
-      - include: _common/shikra-hlos.yaml
+      - include: firmware/shikra-firmware.yaml
+      - include: firmware/shikra-cdt.yaml
+      - include: hlos/shikra-hlos.yaml
