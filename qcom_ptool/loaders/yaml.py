@@ -30,10 +30,20 @@ from qcom_ptool.spec import (
     LoadedSpec,
     PartitionEntry,
     PartitionsByLun,
+    check_ab_scheme,
 )
 
 _SCHEMA_PACKAGE = "qcom_ptool.schema"
 _SCHEMA_RESOURCE = "partitions.schema.json"
+
+# Named A/B attribute fields: YAML key -> partition entry key.
+_AB_FIELDS = {
+    "priority": "priority",
+    "tries-remaining": "triesremaining",
+    "active": "active",
+    "successful": "successful",
+    "unbootable": "unbootable",
+}
 
 
 class YamlParseError(ValueError):
@@ -120,6 +130,9 @@ def _partition_from_node(
         attribute_bits = int(str(node["attributes"]), 16)
         entry["bootable"] = "true" if attribute_bits & (1 << 2) else "false"
         entry["readonly"] = "true" if attribute_bits & (1 << 60) else "false"
+        extra_bits = attribute_bits & ~((1 << 2) | (1 << 60))
+        if extra_bits:
+            entry["attributes"] = "0x%016X" % extra_bits
     # Named fields are applied after attributes so they win.
     if "bootable" in node:
         entry["bootable"] = _bool_str(node["bootable"])
@@ -141,6 +154,7 @@ def _partition_from_node(
         entry["filename"] = str(node["filename"])
     if "sparse" in node:
         entry["sparse"] = _bool_str(node["sparse"])
+    check_ab_scheme(entry, {e: y for y, e in _AB_FIELDS.items() if y in node})
     if entry["label"] in image_map:
         entry["filename"] = image_map[entry["label"]]
     return phys_part, entry

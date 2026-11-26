@@ -282,6 +282,42 @@ def test_named_field(tmp_path, yaml_field, entry_key, expected):
     assert spec["partitions"]["0"][0][entry_key] == expected
 
 
+def test_attributes_keeps_other_bits(tmp_path):
+    """Bits other than bootable (2) and readonly (60) pass through unchanged."""
+    spec = load(_yaml_with(tmp_path, '    attributes: "1102000000000004"\n'))
+    entry = spec["partitions"]["0"][0]
+    assert entry["bootable"] == "true"
+    assert entry["readonly"] == "true"
+    assert entry["attributes"] == "0x0102000000000000"
+
+
+def test_attributes_without_other_bits_adds_nothing(tmp_path):
+    spec = load(_yaml_with(tmp_path, '    attributes: "1000000000000004"\n'))
+    assert "attributes" not in spec["partitions"]["0"][0]
+
+
+@pytest.mark.parametrize(
+    "fields",
+    [
+        # a named field set to its "off" value still clashes
+        'attributes: "0003000000000000"\n    priority: 0',
+        'attributes: "0004000000000000"\n    active: false',
+        'attributes: "0080000000000000"\n    tries-remaining: 1',
+    ],
+)
+def test_raw_ab_bits_rejected_with_qbootctl_fields(tmp_path, fields):
+    """Raw bits 48-55 can't be combined with the named qbootctl fields."""
+    with pytest.raises(ValueError, match="overlap the named A/B fields"):
+        load(_yaml_with(tmp_path, "    %s\n" % fields))
+
+
+def test_raw_bits_outside_ab_range_allowed_with_qbootctl_fields(tmp_path):
+    spec = load(_yaml_with(tmp_path, '    attributes: "4000000000000000"\n    active: true\n'))
+    entry = spec["partitions"]["0"][0]
+    assert entry["attributes"] == "0x4000000000000000"
+    assert entry["active"] == "true"
+
+
 def test_named_fields_override_attributes(tmp_path):
     """A named field wins over the raw attributes hex."""
     # attributes sets bootable (bit 2) and readonly (bit 60); named fields

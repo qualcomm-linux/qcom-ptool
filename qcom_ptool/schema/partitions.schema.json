@@ -68,7 +68,7 @@
                         "type": "string"
                     },
                     "attributes": {
-                        "description": "GPT attribute bits as a hexadecimal string. The named fields below override the bits they cover.",
+                        "description": "GPT attribute bits as a hexadecimal string. bootable and readonly override bits 2 and 60; bits 48-55 can't be combined with the named A/B fields.",
                         "type": "string",
                         "pattern": "^[0-9A-Fa-f]+$"
                     },

@@ -18,6 +18,7 @@ worth its blast radius.
 from __future__ import annotations
 
 from collections import OrderedDict
+from collections.abc import Mapping
 from typing import TypedDict
 
 # Disk parameters normalised into the keys ``ptool`` consumes.
@@ -66,6 +67,34 @@ PARTITION_ENTRY_DEFAULTS: PartitionEntry = {
     "successful": "false",
     "unbootable": "false",
 }
+
+
+# The named qbootctl A/B fields live in GPT attribute bits 48-55: priority
+# 48-49, active 50, tries 51-53, successful 54, unbootable 55. Raw attributes
+# bits there can't be combined with them: the named fields would not replace
+# the raw bits, and the result would silently mix both.
+QBOOTCTL_KEYS = ("priority", "triesremaining", "active", "successful", "unbootable")
+AB_ATTRIBUTE_BITS = 0xFF << 48
+
+
+class AttributeSchemeError(ValueError):
+    """A partition combines GPT attribute fields that would clash."""
+
+
+def check_ab_scheme(entry: PartitionEntry, given: Mapping[str, str]) -> None:
+    """Reject A/B attribute fields that would overwrite each other.
+
+    ``given`` maps each A/B entry key the input set explicitly to the name the
+    input used for it; the defaults can't tell ``active: false`` from unset.
+    """
+    label = entry.get("label", "")
+    named = [given[k] for k in QBOOTCTL_KEYS if k in given]
+    raw = int(entry.get("attributes", "0"), 16) & AB_ATTRIBUTE_BITS
+    if raw and named:
+        raise AttributeSchemeError(
+            "partition '%s' sets raw attributes bits (0x%016X) that overlap the "
+            "named A/B fields (%s); use one or the other" % (label, raw, ", ".join(named))
+        )
 
 
 class LoadedSpec(TypedDict):
