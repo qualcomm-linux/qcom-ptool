@@ -43,6 +43,9 @@ _AB_FIELDS = {
     "active": "active",
     "successful": "successful",
     "unbootable": "unbootable",
+    "gptprio-priority": "gptprio_priority",
+    "gptprio-tries-left": "gptprio_tries_left",
+    "gptprio-successful": "gptprio_successful",
 }
 
 
@@ -148,6 +151,12 @@ def _partition_from_node(
         entry["successful"] = _bool_str(node["successful"])
     if "unbootable" in node:
         entry["unbootable"] = _bool_str(node["unbootable"])
+    if "gptprio-priority" in node:
+        entry["gptprio_priority"] = str(int(node["gptprio-priority"]))
+    if "gptprio-tries-left" in node:
+        entry["gptprio_tries_left"] = str(int(node["gptprio-tries-left"]))
+    if "gptprio-successful" in node:
+        entry["gptprio_successful"] = _bool_str(node["gptprio-successful"])
     if "unique-guid" in node:
         entry["uniqueguid"] = str(node["unique-guid"])
     if "filename" in node:

@@ -29,7 +29,9 @@ DiskParams = dict[str, str]
 
 # One partition normalised for the XML attribute set.
 # Expected keys: label, size_in_kb, type, bootable, readonly, filename, sparse,
-# active, successful, unbootable.
+# active, successful, unbootable. Optional keys: priority, triesremaining,
+# attributes, uniqueguid, gptprio_priority, gptprio_tries_left,
+# gptprio_successful.
 # See PARTITION_ENTRY_DEFAULTS for the canonical set.
 PartitionEntry = dict[str, str]
 
@@ -69,16 +71,27 @@ PARTITION_ENTRY_DEFAULTS: PartitionEntry = {
 }
 
 
-# The named qbootctl A/B fields live in GPT attribute bits 48-55: priority
-# 48-49, active 50, tries 51-53, successful 54, unbootable 55. Raw attributes
-# bits there can't be combined with them: the named fields would not replace
-# the raw bits, and the result would silently mix both.
+# GPT attribute bits 48-63 are partition-type specific, and two A/B schemes
+# use them differently:
+#   - qbootctl (priority, triesremaining, active, successful, unbootable):
+#     priority 48-49, active 50, tries 51-53, successful 54, unbootable 55
+#   - GRUB's gptprio module (gptprio.next), using the ChromeOS layout:
+#     priority 48-51, tries left 52-55, successful 56
+# The gptprio fields are prefixed so they can't be mistaken for the qbootctl
+# ones. The named fields don't replace raw attributes bits or each other's
+# bits, so a partition may use only one scheme, and no raw bits in 48-56
+# alongside it.
 QBOOTCTL_KEYS = ("priority", "triesremaining", "active", "successful", "unbootable")
-AB_ATTRIBUTE_BITS = 0xFF << 48
+GPTPRIO_KEYS = ("gptprio_priority", "gptprio_tries_left", "gptprio_successful")
+AB_ATTRIBUTE_BITS = 0x1FF << 48
 
 
 class AttributeSchemeError(ValueError):
     """A partition combines GPT attribute fields that would clash."""
+
+
+def _sets_bits(value: str) -> bool:
+    return value not in ("", "0", "false")
 
 
 def check_ab_scheme(entry: PartitionEntry, given: Mapping[str, str]) -> None:
@@ -88,12 +101,21 @@ def check_ab_scheme(entry: PartitionEntry, given: Mapping[str, str]) -> None:
     input used for it; the defaults can't tell ``active: false`` from unset.
     """
     label = entry.get("label", "")
-    named = [given[k] for k in QBOOTCTL_KEYS if k in given]
+    named = [given[k] for k in QBOOTCTL_KEYS + GPTPRIO_KEYS if k in given]
     raw = int(entry.get("attributes", "0"), 16) & AB_ATTRIBUTE_BITS
     if raw and named:
         raise AttributeSchemeError(
             "partition '%s' sets raw attributes bits (0x%016X) that overlap the "
             "named A/B fields (%s); use one or the other" % (label, raw, ", ".join(named))
+        )
+    # gptprio fields clash with qbootctl ones, even when set to 0
+    qbootctl = [given[k] for k in QBOOTCTL_KEYS if k in given and _sets_bits(entry[k])]
+    gptprio = [given[k] for k in GPTPRIO_KEYS if k in given]
+    if qbootctl and gptprio:
+        raise AttributeSchemeError(
+            "partition '%s' mixes qbootctl fields (%s) with gptprio fields (%s); "
+            "both use GPT attribute bits 48-56, pick one scheme"
+            % (label, ", ".join(qbootctl), ", ".join(gptprio))
         )
 
 
