@@ -138,8 +138,9 @@ automatically by `pip install .`.
 Development needs only [uv](https://docs.astral.sh/uv/), on any Linux
 distribution, macOS or Windows: install it from its standalone installer,
 with `pipx install uv`, or from your distribution's packages where
-available. The development tools (`ruff`, `mypy`, `pytest`) are declared
-in the `dev` dependency group of `pyproject.toml` and pinned in `uv.lock`;
+available. The development tools (`ruff`, `mypy`, `pymarkdown`, `pytest`)
+are declared in the `dev` dependency group of `pyproject.toml` and pinned
+in `uv.lock`;
 uv fetches them from PyPI into a project-local `.venv` on first use.
 Generating partition tables (`make all`) needs none of them: it installs
 only qcom-ptool's runtime dependencies.
