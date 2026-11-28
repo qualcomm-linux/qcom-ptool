@@ -155,7 +155,7 @@ with pip.
 | Target             | Description                                                |
 |--------------------|------------------------------------------------------------|
 | `all`              | Generate partition XML, GPT binaries and contents.xml      |
-| `lint`             | Run ruff (linter) and mypy (type checker) on the package   |
+| `lint`             | Run ruff and mypy on the package, pymarkdown on the docs   |
 | `unit-test`        | Run the pytest suite under `tests/unit/`                   |
 | `integration`      | Build all platforms and verify generated files are present |
 | `check-dev`        | qcom-ptool development checks: `lint` and `unit-test`      |
@@ -165,9 +165,9 @@ with pip.
 
 The Makefile runs `qcom-ptool` and the development tools through
 `uv run`, always from this checkout, so no installation step is needed.
-To use your own `ruff`, `mypy` and `pytest` from `PATH` instead (e.g.
-distribution packages or pipx), pass `RUN=`; CI checks against the
-versions pinned in `uv.lock`.
+To use your own `ruff`, `mypy`, `pymarkdown` and `pytest` from `PATH`
+instead (e.g. distribution packages or pipx), pass `RUN=`; CI checks
+against the versions pinned in `uv.lock`.
 Generated files go to `platforms/out/`; pass `OUT=<dir>` to build
 elsewhere.
 
