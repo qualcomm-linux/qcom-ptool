@@ -1,6 +1,13 @@
 # qcom-ptool
 
-qcom-ptool contains various device partitioning utilities like ptool.py, gen_partitions.py and various sample partition configuration files needed for Qualcomm SoCs. Qualcomm Linux currently supports two reference Linux based OSes (Yocto with [meta-qcom](https://github.com/qualcomm-linux/meta-qcom) and Debian with [qcom-deb-images](https://github.com/qualcomm-linux/qcom-deb-images)) which uses this tool to generate partition table layouts. The partition GUIDs, names and size budgets are picked to support boot flows as follows:
+qcom-ptool contains various device partitioning utilities like ptool.py,
+gen_partitions.py and various sample partition configuration files needed
+for Qualcomm SoCs. Qualcomm Linux currently supports two reference Linux
+based OSes (Yocto with
+[meta-qcom](https://github.com/qualcomm-linux/meta-qcom) and Debian with
+[qcom-deb-images](https://github.com/qualcomm-linux/qcom-deb-images)) which
+uses this tool to generate partition table layouts. The partition GUIDs,
+names and size budgets are picked to support boot flows as follows:
 
 - (preferred) "edk2/UEFI": PBL => XBL => edk2/UEFI => high-level OS (Linux)
 - (legacy) "U-Boot/UEFI": PBL => XBL => ABL => U-Boot/UEFI => high-level OS (Linux)
@@ -108,7 +115,8 @@ qcom-ptool build -I <qcom-ptool>/platforms/flavors -o out/ -b my-board.yaml
 ## udev rules
 
 By default, the generator scans all `platforms/*.yaml` platforms. Repeatable
-`-i` options can select specific layouts, self-contained boards included. It skips known filesystem
+`-i` options can select specific layouts, self-contained boards included. It
+skips known filesystem
 partition names and emits exact `PARTNAME` rules for the others. Unknown names
 retain normal blkid probing. Matched partitions are marked with
 `QCOM_RAW_PARTITION=1` so later udev rules can reuse the generated
