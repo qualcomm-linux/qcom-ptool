@@ -6,3 +6,11 @@ storage:
     size: 63652757504            # 60704 MiB
     sector-size: 512
     write-protect-boundary: 65536
+
+# SoC part of contents.xml: chip identity and boot-chain firmware.
+contents:
+  chip: QCS8300
+  additional-chipids: [QCS8275]
+  common:
+    - device-programmer: {file: prog_firehose_ddr.elf}
+    - device-programmer: {file: prog_firehose_lite.elf, attributes: {firehose_type: "lite"}}
