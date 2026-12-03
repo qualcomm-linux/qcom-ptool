@@ -1,7 +1,7 @@
 # Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
 # SPDX-License-Identifier: BSD-3-Clause
 #
-# Shared Shikra-family firmware/bootloader set.
+# Shared Shikra-family boot firmware set.
 partitions:
   - {name: xbl_a, size: "4096KB", type-guid: "DEA0BA2C-CBDD-4805-B4F9-F428251C3E98", filename: xbl.elf}
   - {name: xbl_b, size: "4096KB", type-guid: "7A3DF1A3-A31A-454D-BD78-DF259ED486BE", filename: xbl.elf}
@@ -54,4 +54,3 @@ partitions:
   - {name: modemst1, size: "4096KB", type-guid: "EBBEADAF-22C9-E33B-8F5D-0E81686A68CB"}
   - {name: modemst2, size: "4096KB", type-guid: "0A288B1F-22C9-E33B-8F5D-0E81686A68CB"}
   - {name: fsg, size: "4096KB", type-guid: "638FF8E2-22C9-E33B-8F5D-0E81686A68CB"}
-  - {name: persist, size: "30720KB", type-guid: "6C95E238-E343-4BA8-B489-8681ED22AD0B"}
