@@ -1,57 +1,40 @@
 # Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
 # SPDX-License-Identifier: BSD-3-Clause
+"""
+``qcom-ptool`` - the command line, and its only entry point.
+
+Every subcommand module exposes ``register(subparsers)``, which declares
+its arguments and binds them to its ``run(args) -> int``.
+"""
+
+from __future__ import annotations
 
 import argparse
-import runpy
-import sys
 
-from qcom_ptool import __version__
+from qcom_ptool import __version__, build, gen_udev_rules, show
 
-SUBCOMMANDS = {
-    "gen_partition": "qcom_ptool.gen_partition",
-    "build": "qcom_ptool.build",
-    "gen_contents": "qcom_ptool.gen_contents",
-    "gen_udev_rules": "qcom_ptool.gen_udev_rules",
-    "ptool": "qcom_ptool.ptool",
-    "msp": "qcom_ptool.msp",
-    "show": "qcom_ptool.show",
-}
+COMMANDS = (build, show, gen_udev_rules)
+SUBCOMMANDS = tuple(command.NAME for command in COMMANDS)
 
 
-def _build_parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(
+def parser() -> argparse.ArgumentParser:
+    root = argparse.ArgumentParser(
         prog="qcom-ptool",
-        description=(
-            "Qualcomm partition tool - GPT partition table generator and "
-            "mass storage programmer."
-        ),
-        epilog=(
-            "Run 'qcom-ptool <subcommand> -h' to see the options accepted by "
-            "each subcommand."
-        ),
+        description="Qualcomm partition tool - GPT partition table and flashing artifact generator.",
     )
-    parser.add_argument(
-        "-V", "--version", action="version", version=f"%(prog)s {__version__}"
-    )
-    parser.add_argument(
-        "subcommand",
-        choices=sorted(SUBCOMMANDS),
-        metavar="subcommand",
-        help="one of: " + ", ".join(sorted(SUBCOMMANDS)),
-    )
-    return parser
+    root.add_argument("-V", "--version", action="version", version=f"%(prog)s {__version__}")
+    subparsers = root.add_subparsers(dest="subcommand", metavar="subcommand", required=True)
+    for command in COMMANDS:
+        command.register(subparsers)
+    return root
 
 
-def main() -> None:
-    parser = _build_parser()
-    args, rest = parser.parse_known_args()
-
-    module_name = SUBCOMMANDS[args.subcommand]
-    # Present argv to the legacy script as if it had been invoked directly as
-    # "<subcommand> <args...>". The scripts read sys.argv via getopt.
-    sys.argv = [f"qcom-ptool {args.subcommand}", *rest]
-    runpy.run_module(module_name, run_name="__main__")
+def main(argv: list[str] | None = None) -> int:
+    root = parser()
+    args = root.parse_args(argv)
+    result: int = args.run(args)
+    return result
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())
