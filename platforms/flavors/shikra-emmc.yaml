@@ -9,6 +9,7 @@ storage:
       - phys-part: 0
         partitions:
           - include: firmware/shikra-firmware.yaml
+          - include: hlos/shikra-persist.yaml
           - include: hlos/shikra-hlos.yaml
       - phys-part: 1
         grow: false

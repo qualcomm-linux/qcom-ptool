@@ -7,5 +7,6 @@ storage:
     grow-last-partition: true
     partitions:
       - include: firmware/shikra-firmware.yaml
+      - include: hlos/shikra-persist.yaml
       - include: firmware/shikra-cdt.yaml
       - include: hlos/shikra-hlos.yaml
