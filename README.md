@@ -28,7 +28,6 @@ qcom-ptool build          [-I dir]... [-o out/] platforms/<platform>.yaml
 qcom-ptool build          [-I dir]... [-o out/] -b <board.yaml> [-f <flavor.yaml>]
 qcom-ptool show           [-I dir]... [-o out/] platforms/<platform>.yaml
 qcom-ptool gen_udev_rules platforms/ [-o 55-qcom-raw-partitions-noblkid.rules]
-qcom-ptool msp            -r rawprogram0.xml -d /dev/sdX -p patch0.xml
 ```
 
 `build` writes the GPT and flashing artifacts of every storage a
