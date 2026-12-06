@@ -13,7 +13,7 @@ partitions:
   - {name: hyp_a, size: "65536KB", type-guid: "E1A6A689-0C8D-4CC6-B4E8-55A4320FBD8A", filename: hypvm.mbn}
   - {name: keymaster_a, size: "512KB", type-guid: "A11D2A7C-D82A-4C2F-8A01-1805240E6626"}
   - {name: devcfg_a, size: "128KB", type-guid: "F65D4B16-343D-4E25-AAFC-BE99B6556A6D", filename: devcfg_iot.mbn}
-  - {name: qupfw_a, size: "128KB", type-guid: "21D1219F-2ED1-4AB4-930A-41A16AE75F7F"}
+  - {name: qupfw_a, size: "128KB", type-guid: "21D1219F-2ED1-4AB4-930A-41A16AE75F7F", filename: qupv3fw.elf}
   - {name: cpucp_a, size: "1024KB", type-guid: "1E8615BD-6D8C-41AD-B3EA-50E8BF40E43F", filename: cpucp.elf}
   - {name: apdp_a, size: "64KB", type-guid: "E6E98DA2-E22A-4D12-AB33-169E7DEAA507", filename: zeros_33sectors.bin}
   - {name: multiimgoem_a, size: "32KB", type-guid: "E126A436-757E-42D0-8D19-0F362F7A62B8", filename: multi_image.mbn}
@@ -30,7 +30,7 @@ partitions:
   - {name: hyp_b, size: "65536KB", type-guid: "3D3E3AD2-8FF3-4975-A7E7-0E8A10B69F0D", filename: hypvm.mbn}
   - {name: keymaster_b, size: "512KB", type-guid: "441EEF80-DE15-4522-9995-563398D94889"}
   - {name: devcfg_b, size: "128KB", type-guid: "4E820A31-17E3-447D-B32D-FB339F7EA1A2", filename: devcfg_iot.mbn}
-  - {name: qupfw_b, size: "128KB", type-guid: "04BA8D53-5091-4958-9CA1-0FE0941D2CBC"}
+  - {name: qupfw_b, size: "128KB", type-guid: "04BA8D53-5091-4958-9CA1-0FE0941D2CBC", filename: qupv3fw.elf}
   - {name: cpucp_b, size: "1024KB", type-guid: "6C1111FB-5354-41DE-AC17-5B6E542BE836", filename: cpucp.elf}
   - {name: apdp_b, size: "64KB", type-guid: "110F198D-8174-4193-9AF1-5DA94CDC59C9", filename: zeros_33sectors.bin}
   - {name: multiimgoem_b, size: "32KB", type-guid: "3E3E3ECD-C512-4F95-9144-6063826A8970", filename: multi_image.mbn}
