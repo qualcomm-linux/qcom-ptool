@@ -365,7 +365,7 @@ c9f52ac16ce29c8c6ff84bd4d37429fb0ff049a08aedd66bebeb6163805a38e9  platforms/out/
 ad7facb2586fc6e966c004d7d1d16b024f5805ff7cb47c7a85dabd8b48892ca7  platforms/out/iq-615-evk/ufs/zeros_1sector.bin
 74518f204d46de660dff3ed003e92476bad8c691ba392453fc1c7532cc856018  platforms/out/iq-615-evk/ufs/zeros_33sectors.bin
 cc61635da46b2c9974335ea37e0b5fd660a5c8a42a89b271fa7ec2ac4b8b26f6  platforms/out/iq-615-evk/ufs/zeros_5sectors.bin
-62213cfc8382ada1d8c48620d1a5c17dec4ca467b83c8761a9819c29a0e6fee2  platforms/out/iq-8275-evk-emmc/emmc/contents.xml
+169c2c05c886d5ebac4ab58f0463a6815adf19414275db141a0111b6166145c4  platforms/out/iq-8275-evk-emmc/emmc/contents.xml
 034a411f05fc659fd2015b44156d9384782929826e496a34aaf0a3367e8ac566  platforms/out/iq-8275-evk-emmc/emmc/gpt_backup0.bin
 cddb1cf99b474c82e394921451504f2502c5fbbb77f979d3986f6982d9b88bb9  platforms/out/iq-8275-evk-emmc/emmc/gpt_backup1.bin
 89a5cb1c8d93709c0415074836e911ba95d5162e52379a9a6bb28a16dd37c911  platforms/out/iq-8275-evk-emmc/emmc/gpt_both0.bin
@@ -374,10 +374,10 @@ ca90455374fb7b70cdc807a7bc909a6a845c599e4aed058e6f11afc9d68fd734  platforms/out/
 65b63c1bae6e614a126713b3635886c64e6c61c5b5fd907caca2ab88e55723b4  platforms/out/iq-8275-evk-emmc/emmc/gpt_empty1.bin
 e03065651db3087fbe4eecadae0eccd17af04762d6b160a97a545f3a2dd7431b  platforms/out/iq-8275-evk-emmc/emmc/gpt_main0.bin
 4eb3cb03b584e89bdee0ee7557c2fc745c13a651137c3389af9eb8f516215cfa  platforms/out/iq-8275-evk-emmc/emmc/gpt_main1.bin
-79cfae0a0e73a182f75ef4b2e914f74e0faddafd6c7890720e6751169658b68c  platforms/out/iq-8275-evk-emmc/emmc/partitions.xml
+8e7547a26cb08d0f27b52bbf76cce81f53f021fd952e03966206964077156d77  platforms/out/iq-8275-evk-emmc/emmc/partitions.xml
 49116eca8f21a9e90cd165fb1685b842e6cd26d92577675c4fa4da00434a12db  platforms/out/iq-8275-evk-emmc/emmc/patch0.xml
 7b885a56c95bd1497d2153c5d637ad874747f73251ab59c53df2b1367db21234  platforms/out/iq-8275-evk-emmc/emmc/patch1.xml
-68af34100b7e5c28bb47f9aa0bb2cf2dd20fbe7e0401d04688e065d99c79c302  platforms/out/iq-8275-evk-emmc/emmc/rawprogram0.xml
+904f8810e2a1c82acc0fc6abe6d78f8a713d0b08234ad751e471949017906b29  platforms/out/iq-8275-evk-emmc/emmc/rawprogram0.xml
 e1087465464de3b9a56d7ae2eaf6a9f45586e2562cb995bff7f640f6cecd501d  platforms/out/iq-8275-evk-emmc/emmc/rawprogram0_BLANK_GPT.xml
 a496bb388d4c41d75d872352516294c2c947f90666f4e8695225bd7be2e43a0f  platforms/out/iq-8275-evk-emmc/emmc/rawprogram0_WIPE_PARTITIONS.xml
 deb5fdefad1dd021e5f8f966706913934f95ecd30c9aac561da256f7105025cf  platforms/out/iq-8275-evk-emmc/emmc/rawprogram1.xml
@@ -392,7 +392,7 @@ f61da760e2f4c756dcae31caa15c8c10e7de1d4891f52010177e93bb02cc6bff  platforms/out/
 f10f4221dac25b805194c19976f5a3aef26d9fe60179701439dc1379db34d90f  platforms/out/iq-8275-evk-emmc/emmc/wipe_rawprogram_PHY7.xml
 076a27c79e5ace2a3d47f9dd2e83e4ff6ea8872b3c2218f66c92b89b55f36560  platforms/out/iq-8275-evk-emmc/emmc/zeros_1sector.bin
 f57511198cd295e9187ab5e6153bd837c4ee91d0217ea593d6b767ca37fa74c2  platforms/out/iq-8275-evk-emmc/emmc/zeros_33sectors.bin
-b7a9431d364d1c8289b3386b31651b99c74d5663640e3b110807c14383c5502f  platforms/out/iq-8275-evk/ufs/contents.xml
+526d1597e098362f58b198275e8032c0f9d69e68b9ad7a11586f464472ba5426  platforms/out/iq-8275-evk/ufs/contents.xml
 583219d4c5afe0701e8cb68e34e91cb5e3f0562ac6e34ab45cc32739809c4d1f  platforms/out/iq-8275-evk/ufs/gpt_backup0.bin
 e8ae8192d202411820f8c6a2a8967a186293d1b7702cd434d67d9509020881bc  platforms/out/iq-8275-evk/ufs/gpt_backup1.bin
 b68ccdcaea034c677d617c64e4e92999f6fd5957baceb963ae06b93c0b5d0669  platforms/out/iq-8275-evk/ufs/gpt_backup2.bin
@@ -417,7 +417,7 @@ f914ea371fb3a351ceebecea2a0af2ba93a27f3b6653be7bf7dc4802b27744ec  platforms/out/
 49304982c0def01e39143407010af3da2a8434adc622439ed9b78e2c1b2522cf  platforms/out/iq-8275-evk/ufs/gpt_main3.bin
 cc94b6fda4b3d443685a1f63dedc85d834b6aa3ef826f9946264b21b73bae46f  platforms/out/iq-8275-evk/ufs/gpt_main4.bin
 cee60cecbb40ec97a2971e0aefe13969a8bc67378c5ad05712071f02f46a7022  platforms/out/iq-8275-evk/ufs/gpt_main5.bin
-db291cd2933dc723ecde30b448327112b76020dcfce53c0adf95ab7d7eb8bd0d  platforms/out/iq-8275-evk/ufs/partitions.xml
+efac7ced3a254ca8cfcb009e46016f5fed598cf48b98ff00ced2e226c11de4ee  platforms/out/iq-8275-evk/ufs/partitions.xml
 17e926bf598a781a766319cd1a0e2b84563ef0850d565b83479294be518d160a  platforms/out/iq-8275-evk/ufs/patch0.xml
 b6269add7ddfc0bec68e1780f5b437b7c44a0d8bb266f90e678eae042d72e21b  platforms/out/iq-8275-evk/ufs/patch1.xml
 ae392f62c30cd879c8f704bee9b08918008e6a40e5c6f0882228f2f84a8a2739  platforms/out/iq-8275-evk/ufs/patch2.xml
@@ -436,7 +436,7 @@ d90ad37e5e89d356dd7da449429ab422907f925cd45db2968b48624220bed6d1  platforms/out/
 195a8bad380249295b6de5bba676305280191c03eb38b1d57a48b958b69d20c7  platforms/out/iq-8275-evk/ufs/rawprogram3.xml
 19393ca7400346b48ddf58032098c8522387ba61780a68631a926dbec24fc3d8  platforms/out/iq-8275-evk/ufs/rawprogram3_BLANK_GPT.xml
 b3f7f52c9bc498ecdb79c1d5bb5416ef4b8df5a8f7c972813bd899acc19f721a  platforms/out/iq-8275-evk/ufs/rawprogram3_WIPE_PARTITIONS.xml
-810c082996020fb3dc5f4c5558bd372ed590e2b81c8153107ecd1054e2302cdf  platforms/out/iq-8275-evk/ufs/rawprogram4.xml
+37ab2972716358c1450576436c0e3cd3d63b953efbcf597d37e3d7a50ea3b0b1  platforms/out/iq-8275-evk/ufs/rawprogram4.xml
 13e39a421e5f11f0aca36b2447be74b9ee8fb5cf9023bed0d472a087a95c630a  platforms/out/iq-8275-evk/ufs/rawprogram4_BLANK_GPT.xml
 babb49ea2065c45f81a0ff04a83171743e4576c7f2281a1baf72775f28ba743d  platforms/out/iq-8275-evk/ufs/rawprogram4_WIPE_PARTITIONS.xml
 01e872c6745bbc06cca073aee751668549f9c990614fa96846e19da88f0ced88  platforms/out/iq-8275-evk/ufs/rawprogram5.xml
@@ -452,7 +452,7 @@ c9f52ac16ce29c8c6ff84bd4d37429fb0ff049a08aedd66bebeb6163805a38e9  platforms/out/
 ad7facb2586fc6e966c004d7d1d16b024f5805ff7cb47c7a85dabd8b48892ca7  platforms/out/iq-8275-evk/ufs/zeros_1sector.bin
 74518f204d46de660dff3ed003e92476bad8c691ba392453fc1c7532cc856018  platforms/out/iq-8275-evk/ufs/zeros_33sectors.bin
 cc61635da46b2c9974335ea37e0b5fd660a5c8a42a89b271fa7ec2ac4b8b26f6  platforms/out/iq-8275-evk/ufs/zeros_5sectors.bin
-02489b44a83350a8fcc905ce8904eff1cfd2a65644c9a55bd3a192aed3f2d128  platforms/out/iq-9075-evk-emmc/emmc/contents.xml
+efd537c2fb9d2db4dcb47fa303f4ccd33c969f1a3f43dcaa38678aacef92bf40  platforms/out/iq-9075-evk-emmc/emmc/contents.xml
 034a411f05fc659fd2015b44156d9384782929826e496a34aaf0a3367e8ac566  platforms/out/iq-9075-evk-emmc/emmc/gpt_backup0.bin
 cddb1cf99b474c82e394921451504f2502c5fbbb77f979d3986f6982d9b88bb9  platforms/out/iq-9075-evk-emmc/emmc/gpt_backup1.bin
 89a5cb1c8d93709c0415074836e911ba95d5162e52379a9a6bb28a16dd37c911  platforms/out/iq-9075-evk-emmc/emmc/gpt_both0.bin
@@ -461,10 +461,10 @@ ca90455374fb7b70cdc807a7bc909a6a845c599e4aed058e6f11afc9d68fd734  platforms/out/
 65b63c1bae6e614a126713b3635886c64e6c61c5b5fd907caca2ab88e55723b4  platforms/out/iq-9075-evk-emmc/emmc/gpt_empty1.bin
 e03065651db3087fbe4eecadae0eccd17af04762d6b160a97a545f3a2dd7431b  platforms/out/iq-9075-evk-emmc/emmc/gpt_main0.bin
 4eb3cb03b584e89bdee0ee7557c2fc745c13a651137c3389af9eb8f516215cfa  platforms/out/iq-9075-evk-emmc/emmc/gpt_main1.bin
-79cfae0a0e73a182f75ef4b2e914f74e0faddafd6c7890720e6751169658b68c  platforms/out/iq-9075-evk-emmc/emmc/partitions.xml
+8e7547a26cb08d0f27b52bbf76cce81f53f021fd952e03966206964077156d77  platforms/out/iq-9075-evk-emmc/emmc/partitions.xml
 49116eca8f21a9e90cd165fb1685b842e6cd26d92577675c4fa4da00434a12db  platforms/out/iq-9075-evk-emmc/emmc/patch0.xml
 7b885a56c95bd1497d2153c5d637ad874747f73251ab59c53df2b1367db21234  platforms/out/iq-9075-evk-emmc/emmc/patch1.xml
-68af34100b7e5c28bb47f9aa0bb2cf2dd20fbe7e0401d04688e065d99c79c302  platforms/out/iq-9075-evk-emmc/emmc/rawprogram0.xml
+904f8810e2a1c82acc0fc6abe6d78f8a713d0b08234ad751e471949017906b29  platforms/out/iq-9075-evk-emmc/emmc/rawprogram0.xml
 e1087465464de3b9a56d7ae2eaf6a9f45586e2562cb995bff7f640f6cecd501d  platforms/out/iq-9075-evk-emmc/emmc/rawprogram0_BLANK_GPT.xml
 a496bb388d4c41d75d872352516294c2c947f90666f4e8695225bd7be2e43a0f  platforms/out/iq-9075-evk-emmc/emmc/rawprogram0_WIPE_PARTITIONS.xml
 deb5fdefad1dd021e5f8f966706913934f95ecd30c9aac561da256f7105025cf  platforms/out/iq-9075-evk-emmc/emmc/rawprogram1.xml
@@ -479,7 +479,7 @@ f61da760e2f4c756dcae31caa15c8c10e7de1d4891f52010177e93bb02cc6bff  platforms/out/
 f10f4221dac25b805194c19976f5a3aef26d9fe60179701439dc1379db34d90f  platforms/out/iq-9075-evk-emmc/emmc/wipe_rawprogram_PHY7.xml
 076a27c79e5ace2a3d47f9dd2e83e4ff6ea8872b3c2218f66c92b89b55f36560  platforms/out/iq-9075-evk-emmc/emmc/zeros_1sector.bin
 f57511198cd295e9187ab5e6153bd837c4ee91d0217ea593d6b767ca37fa74c2  platforms/out/iq-9075-evk-emmc/emmc/zeros_33sectors.bin
-19280a2081edfa39c8ea45d2c25ab8f99e800e3b7dae618d3759a0f0a794ff8e  platforms/out/iq-9075-evk/ufs/contents.xml
+26078ae6c55428b19251b2d27bbbf8c87af4c439c3c3ff671262d1b3d8b9b6ee  platforms/out/iq-9075-evk/ufs/contents.xml
 583219d4c5afe0701e8cb68e34e91cb5e3f0562ac6e34ab45cc32739809c4d1f  platforms/out/iq-9075-evk/ufs/gpt_backup0.bin
 e8ae8192d202411820f8c6a2a8967a186293d1b7702cd434d67d9509020881bc  platforms/out/iq-9075-evk/ufs/gpt_backup1.bin
 b68ccdcaea034c677d617c64e4e92999f6fd5957baceb963ae06b93c0b5d0669  platforms/out/iq-9075-evk/ufs/gpt_backup2.bin
@@ -504,7 +504,7 @@ f914ea371fb3a351ceebecea2a0af2ba93a27f3b6653be7bf7dc4802b27744ec  platforms/out/
 49304982c0def01e39143407010af3da2a8434adc622439ed9b78e2c1b2522cf  platforms/out/iq-9075-evk/ufs/gpt_main3.bin
 cc94b6fda4b3d443685a1f63dedc85d834b6aa3ef826f9946264b21b73bae46f  platforms/out/iq-9075-evk/ufs/gpt_main4.bin
 cee60cecbb40ec97a2971e0aefe13969a8bc67378c5ad05712071f02f46a7022  platforms/out/iq-9075-evk/ufs/gpt_main5.bin
-ed01536e8ef084c467d7b4890a11cd7790db33f55c780601ad51fac104c61346  platforms/out/iq-9075-evk/ufs/partitions.xml
+aa8a0ae46482b225edc1c94611de9e1b43077c686d2a7c11b68599088765df6a  platforms/out/iq-9075-evk/ufs/partitions.xml
 17e926bf598a781a766319cd1a0e2b84563ef0850d565b83479294be518d160a  platforms/out/iq-9075-evk/ufs/patch0.xml
 b6269add7ddfc0bec68e1780f5b437b7c44a0d8bb266f90e678eae042d72e21b  platforms/out/iq-9075-evk/ufs/patch1.xml
 ae392f62c30cd879c8f704bee9b08918008e6a40e5c6f0882228f2f84a8a2739  platforms/out/iq-9075-evk/ufs/patch2.xml
@@ -523,7 +523,7 @@ d90ad37e5e89d356dd7da449429ab422907f925cd45db2968b48624220bed6d1  platforms/out/
 195a8bad380249295b6de5bba676305280191c03eb38b1d57a48b958b69d20c7  platforms/out/iq-9075-evk/ufs/rawprogram3.xml
 19393ca7400346b48ddf58032098c8522387ba61780a68631a926dbec24fc3d8  platforms/out/iq-9075-evk/ufs/rawprogram3_BLANK_GPT.xml
 b3f7f52c9bc498ecdb79c1d5bb5416ef4b8df5a8f7c972813bd899acc19f721a  platforms/out/iq-9075-evk/ufs/rawprogram3_WIPE_PARTITIONS.xml
-810c082996020fb3dc5f4c5558bd372ed590e2b81c8153107ecd1054e2302cdf  platforms/out/iq-9075-evk/ufs/rawprogram4.xml
+37ab2972716358c1450576436c0e3cd3d63b953efbcf597d37e3d7a50ea3b0b1  platforms/out/iq-9075-evk/ufs/rawprogram4.xml
 13e39a421e5f11f0aca36b2447be74b9ee8fb5cf9023bed0d472a087a95c630a  platforms/out/iq-9075-evk/ufs/rawprogram4_BLANK_GPT.xml
 babb49ea2065c45f81a0ff04a83171743e4576c7f2281a1baf72775f28ba743d  platforms/out/iq-9075-evk/ufs/rawprogram4_WIPE_PARTITIONS.xml
 01e872c6745bbc06cca073aee751668549f9c990614fa96846e19da88f0ced88  platforms/out/iq-9075-evk/ufs/rawprogram5.xml
@@ -1097,7 +1097,7 @@ c9f52ac16ce29c8c6ff84bd4d37429fb0ff049a08aedd66bebeb6163805a38e9  platforms/out/
 ad7facb2586fc6e966c004d7d1d16b024f5805ff7cb47c7a85dabd8b48892ca7  platforms/out/qcs6490-thundercomm-rubikpi3/ufs/zeros_1sector.bin
 74518f204d46de660dff3ed003e92476bad8c691ba392453fc1c7532cc856018  platforms/out/qcs6490-thundercomm-rubikpi3/ufs/zeros_33sectors.bin
 cc61635da46b2c9974335ea37e0b5fd660a5c8a42a89b271fa7ec2ac4b8b26f6  platforms/out/qcs6490-thundercomm-rubikpi3/ufs/zeros_5sectors.bin
-62213cfc8382ada1d8c48620d1a5c17dec4ca467b83c8761a9819c29a0e6fee2  platforms/out/qcs8275-monza/emmc/contents.xml
+169c2c05c886d5ebac4ab58f0463a6815adf19414275db141a0111b6166145c4  platforms/out/qcs8275-monza/emmc/contents.xml
 034a411f05fc659fd2015b44156d9384782929826e496a34aaf0a3367e8ac566  platforms/out/qcs8275-monza/emmc/gpt_backup0.bin
 cddb1cf99b474c82e394921451504f2502c5fbbb77f979d3986f6982d9b88bb9  platforms/out/qcs8275-monza/emmc/gpt_backup1.bin
 89a5cb1c8d93709c0415074836e911ba95d5162e52379a9a6bb28a16dd37c911  platforms/out/qcs8275-monza/emmc/gpt_both0.bin
@@ -1106,10 +1106,10 @@ ca90455374fb7b70cdc807a7bc909a6a845c599e4aed058e6f11afc9d68fd734  platforms/out/
 65b63c1bae6e614a126713b3635886c64e6c61c5b5fd907caca2ab88e55723b4  platforms/out/qcs8275-monza/emmc/gpt_empty1.bin
 e03065651db3087fbe4eecadae0eccd17af04762d6b160a97a545f3a2dd7431b  platforms/out/qcs8275-monza/emmc/gpt_main0.bin
 4eb3cb03b584e89bdee0ee7557c2fc745c13a651137c3389af9eb8f516215cfa  platforms/out/qcs8275-monza/emmc/gpt_main1.bin
-79cfae0a0e73a182f75ef4b2e914f74e0faddafd6c7890720e6751169658b68c  platforms/out/qcs8275-monza/emmc/partitions.xml
+8e7547a26cb08d0f27b52bbf76cce81f53f021fd952e03966206964077156d77  platforms/out/qcs8275-monza/emmc/partitions.xml
 49116eca8f21a9e90cd165fb1685b842e6cd26d92577675c4fa4da00434a12db  platforms/out/qcs8275-monza/emmc/patch0.xml
 7b885a56c95bd1497d2153c5d637ad874747f73251ab59c53df2b1367db21234  platforms/out/qcs8275-monza/emmc/patch1.xml
-68af34100b7e5c28bb47f9aa0bb2cf2dd20fbe7e0401d04688e065d99c79c302  platforms/out/qcs8275-monza/emmc/rawprogram0.xml
+904f8810e2a1c82acc0fc6abe6d78f8a713d0b08234ad751e471949017906b29  platforms/out/qcs8275-monza/emmc/rawprogram0.xml
 e1087465464de3b9a56d7ae2eaf6a9f45586e2562cb995bff7f640f6cecd501d  platforms/out/qcs8275-monza/emmc/rawprogram0_BLANK_GPT.xml
 a496bb388d4c41d75d872352516294c2c947f90666f4e8695225bd7be2e43a0f  platforms/out/qcs8275-monza/emmc/rawprogram0_WIPE_PARTITIONS.xml
 deb5fdefad1dd021e5f8f966706913934f95ecd30c9aac561da256f7105025cf  platforms/out/qcs8275-monza/emmc/rawprogram1.xml
@@ -1124,7 +1124,7 @@ f61da760e2f4c756dcae31caa15c8c10e7de1d4891f52010177e93bb02cc6bff  platforms/out/
 f10f4221dac25b805194c19976f5a3aef26d9fe60179701439dc1379db34d90f  platforms/out/qcs8275-monza/emmc/wipe_rawprogram_PHY7.xml
 076a27c79e5ace2a3d47f9dd2e83e4ff6ea8872b3c2218f66c92b89b55f36560  platforms/out/qcs8275-monza/emmc/zeros_1sector.bin
 f57511198cd295e9187ab5e6153bd837c4ee91d0217ea593d6b767ca37fa74c2  platforms/out/qcs8275-monza/emmc/zeros_33sectors.bin
-b7a9431d364d1c8289b3386b31651b99c74d5663640e3b110807c14383c5502f  platforms/out/qcs8300-ride-sx/ufs/contents.xml
+526d1597e098362f58b198275e8032c0f9d69e68b9ad7a11586f464472ba5426  platforms/out/qcs8300-ride-sx/ufs/contents.xml
 583219d4c5afe0701e8cb68e34e91cb5e3f0562ac6e34ab45cc32739809c4d1f  platforms/out/qcs8300-ride-sx/ufs/gpt_backup0.bin
 e8ae8192d202411820f8c6a2a8967a186293d1b7702cd434d67d9509020881bc  platforms/out/qcs8300-ride-sx/ufs/gpt_backup1.bin
 b68ccdcaea034c677d617c64e4e92999f6fd5957baceb963ae06b93c0b5d0669  platforms/out/qcs8300-ride-sx/ufs/gpt_backup2.bin
@@ -1149,7 +1149,7 @@ f914ea371fb3a351ceebecea2a0af2ba93a27f3b6653be7bf7dc4802b27744ec  platforms/out/
 49304982c0def01e39143407010af3da2a8434adc622439ed9b78e2c1b2522cf  platforms/out/qcs8300-ride-sx/ufs/gpt_main3.bin
 cc94b6fda4b3d443685a1f63dedc85d834b6aa3ef826f9946264b21b73bae46f  platforms/out/qcs8300-ride-sx/ufs/gpt_main4.bin
 cee60cecbb40ec97a2971e0aefe13969a8bc67378c5ad05712071f02f46a7022  platforms/out/qcs8300-ride-sx/ufs/gpt_main5.bin
-db291cd2933dc723ecde30b448327112b76020dcfce53c0adf95ab7d7eb8bd0d  platforms/out/qcs8300-ride-sx/ufs/partitions.xml
+efac7ced3a254ca8cfcb009e46016f5fed598cf48b98ff00ced2e226c11de4ee  platforms/out/qcs8300-ride-sx/ufs/partitions.xml
 17e926bf598a781a766319cd1a0e2b84563ef0850d565b83479294be518d160a  platforms/out/qcs8300-ride-sx/ufs/patch0.xml
 b6269add7ddfc0bec68e1780f5b437b7c44a0d8bb266f90e678eae042d72e21b  platforms/out/qcs8300-ride-sx/ufs/patch1.xml
 ae392f62c30cd879c8f704bee9b08918008e6a40e5c6f0882228f2f84a8a2739  platforms/out/qcs8300-ride-sx/ufs/patch2.xml
@@ -1168,7 +1168,7 @@ d90ad37e5e89d356dd7da449429ab422907f925cd45db2968b48624220bed6d1  platforms/out/
 195a8bad380249295b6de5bba676305280191c03eb38b1d57a48b958b69d20c7  platforms/out/qcs8300-ride-sx/ufs/rawprogram3.xml
 19393ca7400346b48ddf58032098c8522387ba61780a68631a926dbec24fc3d8  platforms/out/qcs8300-ride-sx/ufs/rawprogram3_BLANK_GPT.xml
 b3f7f52c9bc498ecdb79c1d5bb5416ef4b8df5a8f7c972813bd899acc19f721a  platforms/out/qcs8300-ride-sx/ufs/rawprogram3_WIPE_PARTITIONS.xml
-810c082996020fb3dc5f4c5558bd372ed590e2b81c8153107ecd1054e2302cdf  platforms/out/qcs8300-ride-sx/ufs/rawprogram4.xml
+37ab2972716358c1450576436c0e3cd3d63b953efbcf597d37e3d7a50ea3b0b1  platforms/out/qcs8300-ride-sx/ufs/rawprogram4.xml
 13e39a421e5f11f0aca36b2447be74b9ee8fb5cf9023bed0d472a087a95c630a  platforms/out/qcs8300-ride-sx/ufs/rawprogram4_BLANK_GPT.xml
 babb49ea2065c45f81a0ff04a83171743e4576c7f2281a1baf72775f28ba743d  platforms/out/qcs8300-ride-sx/ufs/rawprogram4_WIPE_PARTITIONS.xml
 01e872c6745bbc06cca073aee751668549f9c990614fa96846e19da88f0ced88  platforms/out/qcs8300-ride-sx/ufs/rawprogram5.xml
@@ -1244,7 +1244,7 @@ c9f52ac16ce29c8c6ff84bd4d37429fb0ff049a08aedd66bebeb6163805a38e9  platforms/out/
 ad7facb2586fc6e966c004d7d1d16b024f5805ff7cb47c7a85dabd8b48892ca7  platforms/out/qcs8550-rb5gen2/ufs/zeros_1sector.bin
 74518f204d46de660dff3ed003e92476bad8c691ba392453fc1c7532cc856018  platforms/out/qcs8550-rb5gen2/ufs/zeros_33sectors.bin
 cc61635da46b2c9974335ea37e0b5fd660a5c8a42a89b271fa7ec2ac4b8b26f6  platforms/out/qcs8550-rb5gen2/ufs/zeros_5sectors.bin
-42d48cf12f2a8f5196b6461ecb382bd59002193c7c335f11376f87fbc8f030a2  platforms/out/qcs9100-ride-sx/ufs/contents.xml
+b8183e434a72e80ff902b41b51700fb63a4f7050cbeff3c61d86ab760b5c6867  platforms/out/qcs9100-ride-sx/ufs/contents.xml
 583219d4c5afe0701e8cb68e34e91cb5e3f0562ac6e34ab45cc32739809c4d1f  platforms/out/qcs9100-ride-sx/ufs/gpt_backup0.bin
 e8ae8192d202411820f8c6a2a8967a186293d1b7702cd434d67d9509020881bc  platforms/out/qcs9100-ride-sx/ufs/gpt_backup1.bin
 b68ccdcaea034c677d617c64e4e92999f6fd5957baceb963ae06b93c0b5d0669  platforms/out/qcs9100-ride-sx/ufs/gpt_backup2.bin
@@ -1269,7 +1269,7 @@ f914ea371fb3a351ceebecea2a0af2ba93a27f3b6653be7bf7dc4802b27744ec  platforms/out/
 49304982c0def01e39143407010af3da2a8434adc622439ed9b78e2c1b2522cf  platforms/out/qcs9100-ride-sx/ufs/gpt_main3.bin
 cc94b6fda4b3d443685a1f63dedc85d834b6aa3ef826f9946264b21b73bae46f  platforms/out/qcs9100-ride-sx/ufs/gpt_main4.bin
 cee60cecbb40ec97a2971e0aefe13969a8bc67378c5ad05712071f02f46a7022  platforms/out/qcs9100-ride-sx/ufs/gpt_main5.bin
-ed01536e8ef084c467d7b4890a11cd7790db33f55c780601ad51fac104c61346  platforms/out/qcs9100-ride-sx/ufs/partitions.xml
+aa8a0ae46482b225edc1c94611de9e1b43077c686d2a7c11b68599088765df6a  platforms/out/qcs9100-ride-sx/ufs/partitions.xml
 17e926bf598a781a766319cd1a0e2b84563ef0850d565b83479294be518d160a  platforms/out/qcs9100-ride-sx/ufs/patch0.xml
 b6269add7ddfc0bec68e1780f5b437b7c44a0d8bb266f90e678eae042d72e21b  platforms/out/qcs9100-ride-sx/ufs/patch1.xml
 ae392f62c30cd879c8f704bee9b08918008e6a40e5c6f0882228f2f84a8a2739  platforms/out/qcs9100-ride-sx/ufs/patch2.xml
@@ -1288,7 +1288,7 @@ d90ad37e5e89d356dd7da449429ab422907f925cd45db2968b48624220bed6d1  platforms/out/
 195a8bad380249295b6de5bba676305280191c03eb38b1d57a48b958b69d20c7  platforms/out/qcs9100-ride-sx/ufs/rawprogram3.xml
 19393ca7400346b48ddf58032098c8522387ba61780a68631a926dbec24fc3d8  platforms/out/qcs9100-ride-sx/ufs/rawprogram3_BLANK_GPT.xml
 b3f7f52c9bc498ecdb79c1d5bb5416ef4b8df5a8f7c972813bd899acc19f721a  platforms/out/qcs9100-ride-sx/ufs/rawprogram3_WIPE_PARTITIONS.xml
-810c082996020fb3dc5f4c5558bd372ed590e2b81c8153107ecd1054e2302cdf  platforms/out/qcs9100-ride-sx/ufs/rawprogram4.xml
+37ab2972716358c1450576436c0e3cd3d63b953efbcf597d37e3d7a50ea3b0b1  platforms/out/qcs9100-ride-sx/ufs/rawprogram4.xml
 13e39a421e5f11f0aca36b2447be74b9ee8fb5cf9023bed0d472a087a95c630a  platforms/out/qcs9100-ride-sx/ufs/rawprogram4_BLANK_GPT.xml
 babb49ea2065c45f81a0ff04a83171743e4576c7f2281a1baf72775f28ba743d  platforms/out/qcs9100-ride-sx/ufs/rawprogram4_WIPE_PARTITIONS.xml
 01e872c6745bbc06cca073aee751668549f9c990614fa96846e19da88f0ced88  platforms/out/qcs9100-ride-sx/ufs/rawprogram5.xml
