@@ -15,6 +15,13 @@ jobs:
     uses: qualcomm/qcom-reusable-workflows/.github/workflows/reusable-qcom-preflight-checks-orchestrator.yml@420e79d46d2eda17892a1fe882f22cc935d337e2 # v2.0.18
     with:
       enable-semgrep-scan: true
+      # importlib.resources "needs Python 3.7": the package requires 3.8.
+      # nosemgrep does not help: Semgrep still writes the suppressed
+      # finding to the SARIF report, and the check fails on the alert.
+      semgrep-cli-options: >-
+        --config auto
+        --config reusable-workflows/semgrep_rules/rules.yaml
+        --exclude-rule python.lang.compatibility.python37.python37-compatibility-importlib2
       enable-dependency-review: true
       enable-dependency-confusion-scan: true
       enable-repolinter-check: true
