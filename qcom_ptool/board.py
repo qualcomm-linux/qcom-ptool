@@ -53,7 +53,7 @@ import copy
 import json
 import os
 from collections.abc import Mapping, Sequence
-from importlib import resources
+from importlib import resources  # nosemgrep: python.lang.compatibility.python37.python37-compatibility-importlib2
 from typing import Any, TypedDict
 
 import jsonschema

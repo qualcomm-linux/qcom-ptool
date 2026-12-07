@@ -1,7 +1,7 @@
 # Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
 # SPDX-License-Identifier: BSD-3-Clause
 
-"""End-to-end checks of the GPT attribute bits ptool writes."""
+"""End-to-end checks of the GPT attribute bits qcom-ptool build writes."""
 
 import struct
 import subprocess
@@ -14,39 +14,36 @@ GUID = "97D7B011-54DA-4835-B3C4-917AD6E73D74"
 
 
 def _gpt_attributes(tmp_path, partition_fields):
-    """Run gen_partition + ptool; return {label: attributes} from gpt_main0.bin."""
-    spec = tmp_path / "p.yaml"
-    xml = tmp_path / "p.xml"
+    """Run qcom-ptool build; return {label: attributes} from gpt_main0.bin."""
+    board = tmp_path / "board.yaml"
+    out = tmp_path / "out"
     lines = [
-        "disk:",
-        "  type: emmc",
-        "  size: 16777216",
-        "  sector-size: %d" % SECTOR,
-        "partitions:",
+        "storage:",
+        "  - id: emmc",
+        "    type: emmc",
+        "    size: 16777216",
+        "    sector-size: %d" % SECTOR,
+        "    partitions:",
     ]
     for label, fields in partition_fields.items():
         lines += [
-            "  - name: %s" % label,
-            "    size: 64KB",
-            '    type-guid: "%s"' % GUID,
-            "    readonly: false",
+            "      - name: %s" % label,
+            "        size: 64KB",
+            '        type-guid: "%s"' % GUID,
+            "        readonly: false",
         ]
-        lines += ["    %s" % field for field in fields]
-    spec.write_text("\n".join(lines) + "\n")
-    for args in (
-        ["qcom_ptool.gen_partition", "-i", str(spec), "-o", str(xml)],
-        ["qcom_ptool.ptool", "-x", str(xml)],
-    ):
-        result = subprocess.run(
-            [sys.executable, "-m", *args],
-            cwd=tmp_path,
-            capture_output=True,
-            text=True,
-            timeout=60,
-        )
-        assert result.returncode == 0, result.stdout + result.stderr
+        lines += ["        %s" % field for field in fields]
+    board.write_text("\n".join(lines) + "\n")
+    result = subprocess.run(
+        [sys.executable, "-m", "qcom_ptool.cli", "build", "-o", str(out), "-b", str(board)],
+        capture_output=True,
+        text=True,
+        timeout=60,
+    )
+    assert result.returncode == 0, result.stdout + result.stderr
 
-    gpt = (tmp_path / "gpt_main0.bin").read_bytes()
+    (gpt_path,) = out.rglob("gpt_main0.bin")
+    gpt = gpt_path.read_bytes()
     header = gpt[SECTOR : 2 * SECTOR]
     entries_lba, count, size = struct.unpack_from("<QII", header, 72)
     found = {}
