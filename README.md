@@ -41,79 +41,31 @@ Partition layouts are described by three kinds of YAML file under
 `platforms/`:
 
 - **boards** (`platforms/boards/`) describe hardware: the storage devices
-  of a board, with their type and geometry, and the SoC part of the
-  `contents:` metadata (chip identity and boot-chain firmware).
-- **flavors** (`platforms/flavors/`) are board-agnostic partition
-  layouts, keyed by storage type (e.g. a UFS layout with its LUNs). A
-  flavor may span several storages flashed together, may `extends:`
-  another flavor to add or override partitions, and composes shared
-  partition sets: boot firmware from `platforms/flavors/firmware/`, the
-  HLOS partitions from `platforms/flavors/hlos/`.
+  of a board, with their type and geometry.
+- **flavors** (`platforms/flavors/`) are board-agnostic partition layouts,
+  keyed by storage type and composed from shared partition sets.
 - **platforms** (`platforms/<platform>.yaml`) list the flashable
-  configurations of a board, one flavor each, and carry the HLOS and
-  flashing part of `contents:`. `make all` builds every configuration
-  into `platforms/out/<name>/<storage-id>/`, where the name defaults to the
-  platform file's:
+  configurations of a board, one flavor each:
 
   ```yaml
   board: boards/qrb2210-unoq.yaml
   contents:
     product-name: QRB2210.LE.0.0
-    location: emmc            # a storage id (default: the first one) or /
+    location: emmc
   flavors:
     - flavors/qrb2210-emmc.yaml
     - flavor: flavors/qrb2210-abl-emmc.yaml
       name: qrb2210-unoq-abl
   ```
 
-Each flavor storage lands on the board storage of the same type. A
-configuration's `contents.xml` metadata is the platform's `contents:`
-(or a flavor entry's own) laid over the board's: keys override, `common`
-entries are appended. `location` places `contents.xml` in that storage's
-directory, or with `/` in the configuration directory.
+`make all` builds every configuration into
+`platforms/out/<name>/<storage-id>/`, where the name defaults to the
+platform file's. `qcom-ptool show` prints the fully resolved
+configurations.
 
-A platform file is only a shortcut: `qcom-ptool build -b <board.yaml> -f
-<flavor.yaml>` builds any combination without one, and `qcom-ptool show`
-prints the fully resolved configurations. References between files are
-relative to the referencing file.
-
-### Self-contained boards
-
-A board may also describe a whole configuration in one file, e.g. a board
-kept out of tree: its storages carry their partitions (with the keys a
-flavor storage takes) and its `contents:` is complete. It builds without
-a flavor into `<outdir>/<storage-id>/`:
-
-```yaml
-storage:
-  - id: emmc
-    type: emmc
-    size: 76841669632
-    sector-size: 512
-    grow-last-partition: true
-    partitions:
-      - {name: efi, size: "524288KB", type-guid: "C12A7328-F81F-11D2-BA4B-00A0C93EC93B", filename: efi.bin}
-      - {name: rootfs, size: "4194304KB", type-guid: "B921B045-1DF0-41C3-AF44-4C6F280D3FAE", filename: rootfs.img}
-contents:
-  product-name: QRB2210.LE.0.0
-  chip: QRB2210
-```
-
-```sh
-qcom-ptool build -o out/ -b my-board.yaml
-```
-
-The output of `qcom-ptool show` for a configuration (without its `name`)
-is such a board.
-
-Files kept out of tree can reuse the in-tree boards, flavors and shared
-fragments: `build -I <dir>` (repeatable) looks up references that do not
-resolve relative to their own file in `<dir>`, in order. For example, a
-board whose storage says `includes: [hlos/kodiak-hlos.yaml]`:
-
-```sh
-qcom-ptool build -I <qcom-ptool>/platforms/flavors -o out/ -b my-board.yaml
-```
+[docs/format.md](docs/format.md) describes the format in full: every
+key, how layouts are composed, the `contents.xml` metadata, boards kept
+out of tree, and the generated files.
 
 ## udev rules
 
