@@ -95,7 +95,7 @@ def partition_table(spec: LoadedSpec, layout: list[list[Placement]]) -> str:
             rows.append((str(lun), str(p.first), size, p.entry["label"], p.entry.get("filename", "")))
     widths = [max(len(row[i]) for row in rows) for i in range(4)]
     return "\n".join(
-        "  " + "  ".join(cell.ljust(w) for cell, w in zip(row, widths)) + "  " + row[4]
+        "  " + "  ".join(cell.ljust(w) for cell, w in zip(row, widths, strict=False)) + "  " + row[4]
         for row in rows
     ).rstrip()
 

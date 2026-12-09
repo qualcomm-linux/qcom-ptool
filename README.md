@@ -136,7 +136,7 @@ subcommand.
 
 ## Dependencies
 
-At runtime the tool targets Python 3.8+ and depends on two third-party
+At runtime the tool targets Python 3.10+ and depends on two third-party
 libraries, `PyYAML` and `jsonschema`, used to load and validate the YAML
 partition source. Both are declared in `pyproject.toml` and pulled in
 automatically by `pip install .`.
