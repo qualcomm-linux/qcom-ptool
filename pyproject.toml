@@ -16,14 +16,14 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-test = ["pytest"]
+test = ["pytest>=9.0.3"]
 
 # Development tools (lint, tests), pinned in uv.lock.
 [dependency-groups]
 dev = [
     "mypy<2",  # mypy 2.x flags new errors; bump separately
     "pymarkdownlnt>=0.9.26",
-    "pytest",
+    "pytest>=9.0.3",
     "ruff",
     "types-PyYAML",
 ]
