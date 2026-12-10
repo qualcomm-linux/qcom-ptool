@@ -6,12 +6,16 @@ Tests for the FvUpdate.xml generator.
 
 from __future__ import annotations
 
+from pathlib import Path
 from xml.etree import ElementTree as ET
 
 import pytest
 
 from qcom_ptool import cli, fvupdate
 from qcom_ptool.spec import LoadedSpec
+
+REPO_ROOT = Path(__file__).resolve().parents[2]
+PLATFORMS = REPO_ROOT / "platforms"
 
 # (name, type GUID, filename, backup): a backup marks the partition.
 Partition = tuple[str, str, str, str]
@@ -246,3 +250,24 @@ def test_build_writes_no_fvupdate_xml_without_marked_partitions(tmp_path, monkey
     assert cli.main(["build", "-o", str(tmp_path / "out"), "-b", str(board)]) == 0
     assert (tmp_path / "out" / "emmc" / "rawprogram0.xml").is_file()
     assert not list(tmp_path.rglob("FvUpdate.xml"))
+
+
+def test_build_writes_fvupdate_xml_of_a_platform(tmp_path, monkeypatch):
+    monkeypatch.setenv("PTOOL_SEED", "qcom-ptool-test")
+    assert cli.main(["build", "-o", str(tmp_path), str(PLATFORMS / "iq-615-evk.yaml")]) == 0
+    for out, flash in (("iq-615-evk/ufs", "UFS"), ("iq-615-evk-emmc/emmc", "EMMC")):
+        root = ET.parse(tmp_path / out / "FvUpdate.xml").getroot()
+        assert root.findtext("Metadata/FlashType") == flash
+        assert root.findall("FwEntry")
+
+
+def test_build_writes_fvupdate_xml_for_spinor(tmp_path, monkeypatch):
+    monkeypatch.setenv("PTOOL_SEED", "qcom-ptool-test")
+    assert cli.main(["build", "-o", str(tmp_path), str(PLATFORMS / "iq-x7181-evk.yaml")]) == 0
+    out = tmp_path / "iq-x7181-evk"
+    root = ET.parse(out / "spinor" / "FvUpdate.xml").getroot()
+    assert root.findtext("Metadata/FlashType") == "NORUFS"
+    assert {e.findtext("Dest/DiskType") for e in root.findall("FwEntry")} == {"SPINOR"}
+    # Nothing is marked on the storages holding the OS.
+    assert not (out / "ufs" / "FvUpdate.xml").exists()
+    assert not (out / "nvme" / "FvUpdate.xml").exists()
