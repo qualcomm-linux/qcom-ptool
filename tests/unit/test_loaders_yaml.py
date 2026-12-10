@@ -176,6 +176,24 @@ def test_sparse_boolean_normalised_to_lowercase(tmp_path):
     assert spec["partitions"]["0"][0]["sparse"] == "true"
 
 
+def test_capsule_backup_marks_the_partition(tmp_path):
+    spec = load(
+        _write(
+            tmp_path,
+            "s.yaml",
+            "disk:\n  type: emmc\n  size: 68719476736\n"
+            "partitions:\n"
+            '  - {name: tz_a, size: "1024KB", type-guid: "A053AA7F-40B8-4B1C-BA08-2F68AC71A4F4",'
+            " filename: tz.mbn, capsule: {backup: tz_b}}\n"
+            '  - {name: tz_b, size: "1024KB", type-guid: "C832EA16-8B0D-4398-A67B-EBB30EF98E7E",'
+            " filename: tz.mbn}\n",
+        )
+    )
+    tz_a, tz_b = spec["partitions"]["0"]
+    assert tz_a["capsule_backup"] == "tz_b"
+    assert "capsule_backup" not in tz_b
+
+
 def test_image_map_overrides_filename(tmp_path):
     """The -m image map overrides filename."""
     spec = load(
