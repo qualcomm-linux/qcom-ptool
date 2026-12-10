@@ -22,7 +22,8 @@ import os
 import sys
 from collections.abc import Mapping, Sequence
 
-from qcom_ptool.artifacts import write_storage
+from qcom_ptool import fvupdate
+from qcom_ptool.artifacts import remove_file, write_storage, write_xml
 from qcom_ptool.board import Configuration, config_to_specs, resolve, resolve_platform
 from qcom_ptool.gen_contents import generate_configuration
 from qcom_ptool.layout import Placement, geometry
@@ -117,18 +118,25 @@ def build(
     build_id: str = "",
     verbose: bool = False,
 ) -> int:
-    """Emit the GPT artifacts and contents.xml of every configuration."""
+    """Emit the GPT artifacts, FvUpdate.xml and contents.xml of every configuration."""
     try:
-        specs = [
-            (os.path.join(outdir, prefix, sid), spec)
-            for prefix, config in targets
-            for sid, spec in config_to_specs(config, image_map=image_map)
+        configs = [
+            (prefix, config_to_specs(config, image_map=image_map)) for prefix, config in targets
         ]
-        for storage_dir, spec in specs:
-            layout = write_storage(spec, storage_dir)
-            print(summary(storage_dir, spec, layout))
-            if verbose:
-                print(partition_table(spec, layout))
+        for prefix, specs in configs:
+            for sid, spec in specs:
+                storage_dir = os.path.join(outdir, prefix, sid)
+                layout = write_storage(spec, storage_dir)
+                others = [other["disk"]["type"] for other_sid, other in specs if other_sid != sid]
+                fv_update = fvupdate.document(spec, others)
+                if fv_update is not None:
+                    write_xml(storage_dir, fvupdate.FILENAME, fv_update)
+                else:
+                    # One left by an earlier build would no longer be true.
+                    remove_file(storage_dir, fvupdate.FILENAME)
+                print(summary(storage_dir, spec, layout))
+                if verbose:
+                    print(partition_table(spec, layout))
         for prefix, config in targets:
             path = generate_configuration(
                 config, os.path.join(outdir, prefix), build_id, image_map

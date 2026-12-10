@@ -161,6 +161,7 @@ the LUNs in use.
 | `readonly`    | no       | `true`  | GPT attribute bit 60                                                                                        |
 | `bootable`    | no       | `false` | GPT attribute bit 2                                                                                         |
 | `sparse`      | no       | `false` | Flash the image as a sparse image                                                                           |
+| `capsule`     | no       | none    | `{backup: <name>}`: a firmware update capsule can update the partition, `<name>` is its backup              |
 | `attributes`  | no       | none    | Raw GPT attribute bits, a hexadecimal string                                                                |
 | `lun`         | no       | 0       | LUN the partition is on; set by a `luns:` group                                                             |
 | `phys-part`   | no       | 0       | Physical partition; set by a `phys-parts:` group                                                            |
@@ -408,3 +409,31 @@ of a LUN among those with partitions):
 | `wipe_rawprogram_PHYN.xml`         | Zeroes the MBR and both GPTs of the LUN                                  |
 | `zeros_*.bin`                      | Zero-filled images the wipe files write                                  |
 | `contents.xml`                     | Written where `location` says, for configurations with contents metadata |
+| `FvUpdate.xml`                     | Partitions a firmware update capsule can update, if any are marked       |
+
+### Firmware update capsules
+
+`FvUpdate.xml` is the input
+[qcom-capsule-tool](https://github.com/qualcomm/cbsp-boot-utilities)
+takes to build the payload of a UEFI firmware update capsule. `build`
+writes it into the directory of every storage with partitions marked by
+`capsule:`, which names the backup partition:
+
+```yaml
+- {name: tz_a, size: "4096KB", type-guid: "A053AA7F-40B8-4B1C-BA08-2F68AC71A4F4", filename: tz.mbn, capsule: {backup: tz_b}}
+- {name: tz_b, size: "4096KB", type-guid: "C832EA16-8B0D-4398-A67B-EBB30EF98E7E", filename: tz.mbn}
+```
+
+The file has one `FwEntry` per marked partition: its image, the
+partition and its backup, each by disk, name and type GUID. A marked
+partition needs an image, and its backup must be another partition of
+the same storage. On UFS the disk is the LUN the partition is flashed
+to, numbered like the output files. On eMMC both partitions must be in
+the user area, the first physical partition. When a marked partition is
+on several LUNs, the one on the lowest LUN is listed.
+
+Every entry has its `Operation` set to `IGNORE`: set it to `UPDATE` on
+the partitions a capsule is to update. The `FlashType` follows the
+storage type, eMMC or UFS; a SPI NOR is `NORUFS` when the configuration
+also has a UFS storage, otherwise `NORNVME` with an NVMe storage. Other
+storages cannot have marked partitions.

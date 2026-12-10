@@ -10,7 +10,7 @@ from xml.etree import ElementTree as ET
 
 import pytest
 
-from qcom_ptool import fvupdate
+from qcom_ptool import cli, fvupdate
 from qcom_ptool.spec import LoadedSpec
 
 # (name, type GUID, filename, backup): a backup marks the partition.
@@ -196,3 +196,53 @@ def test_marks_that_cannot_be_written_are_rejected(storage_type, partitions, mes
 def test_disks_a_capsule_cannot_name_are_rejected(storage_type, luns, message):
     with pytest.raises(ValueError, match=message):
         fvupdate.document(_spec(storage_type, luns))
+
+
+BOARD = """\
+storage:
+  - id: emmc
+    type: emmc
+    size: 68719476736
+    sector-size: 512
+    partitions:
+      - {name: tz_a, size: "4096KB", type-guid: "A053AA7F-40B8-4B1C-BA08-2F68AC71A4F4", filename: tz.mbn, capsule: {backup: tz_b}}
+      - {name: tz_b, size: "4096KB", type-guid: "C832EA16-8B0D-4398-A67B-EBB30EF98E7E", filename: tz.mbn}
+      - {name: rootfs, size: "4194304KB", type-guid: "B921B045-1DF0-41C3-AF44-4C6F280D3FAE", filename: rootfs.img}
+"""
+
+
+def test_build_writes_fvupdate_xml_of_a_board(tmp_path, monkeypatch):
+    monkeypatch.setenv("PTOOL_SEED", "qcom-ptool-test")
+    board = tmp_path / "board.yaml"
+    board.write_text(BOARD)
+    assert cli.main(["build", "-o", str(tmp_path / "out"), "-b", str(board)]) == 0
+    root = ET.parse(tmp_path / "out" / "emmc" / "FvUpdate.xml").getroot()
+    disk = "EMMC_PARTITION_USER_DATA"
+    assert _entries(root) == [
+        (
+            "tz.mbn",
+            disk, "tz_a", "A053AA7F-40B8-4B1C-BA08-2F68AC71A4F4",
+            disk, "tz_b", "C832EA16-8B0D-4398-A67B-EBB30EF98E7E",
+        ),
+    ]
+
+
+def test_build_removes_a_stale_fvupdate_xml(tmp_path, monkeypatch):
+    monkeypatch.setenv("PTOOL_SEED", "qcom-ptool-test")
+    board = tmp_path / "board.yaml"
+    out = tmp_path / "out"
+    board.write_text(BOARD)
+    assert cli.main(["build", "-o", str(out), "-b", str(board)]) == 0
+    assert (out / "emmc" / "FvUpdate.xml").is_file()
+    board.write_text(BOARD.replace(", capsule: {backup: tz_b}", ""))
+    assert cli.main(["build", "-o", str(out), "-b", str(board)]) == 0
+    assert not (out / "emmc" / "FvUpdate.xml").exists()
+
+
+def test_build_writes_no_fvupdate_xml_without_marked_partitions(tmp_path, monkeypatch):
+    monkeypatch.setenv("PTOOL_SEED", "qcom-ptool-test")
+    board = tmp_path / "board.yaml"
+    board.write_text(BOARD.replace(", capsule: {backup: tz_b}", ""))
+    assert cli.main(["build", "-o", str(tmp_path / "out"), "-b", str(board)]) == 0
+    assert (tmp_path / "out" / "emmc" / "rawprogram0.xml").is_file()
+    assert not list(tmp_path.rglob("FvUpdate.xml"))
