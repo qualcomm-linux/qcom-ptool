@@ -3,18 +3,18 @@
 #
 # Shared Talos-family firmware set (qcs615).
 partitions:
-  - {name: aop_a, size: "512KB", type-guid: "D69E90A5-4CAB-0071-F6DF-AB977F141A7F", filename: aop.mbn}
-  - {name: tz_a, size: "4096KB", type-guid: "A053AA7F-40B8-4B1C-BA08-2F68AC71A4F4", filename: tz.mbn}
-  - {name: dtb_a, size: "65536KB", type-guid: "2A1A52FC-AA0B-401C-A808-5EA0F91068F8", filename: dtb.bin}
-  - {name: hyp_a, size: "8192KB", type-guid: "E1A6A689-0C8D-4CC6-B4E8-55A4320FBD8A", filename: hypvm.mbn}
-  - {name: devcfg_a, size: "128KB", type-guid: "F65D4B16-343D-4E25-AAFC-BE99B6556A6D", filename: devcfg_iot.mbn}
-  - {name: qupfw_a, size: "80KB", type-guid: "21D1219F-2ED1-4AB4-930A-41A16AE75F7F", filename: qupv3fw.elf}
-  - {name: uefisecapp_a, size: "2048KB", type-guid: "BE8A7E08-1B7A-4CAE-993A-D5B7FB55B3C2", filename: uefi_sec.mbn}
-  - {name: uefi_a, size: "8192KB", type-guid: "400FFDCD-22E0-47E7-9A23-F16ED9382388", filename: uefi.elf}
-  - {name: xbl_ramdump_a, size: "2048KB", type-guid: "0382F197-E41F-4E84-B18B-0B564AEAD875", filename: XblRamdump.elf}
-  - {name: apdp_a, size: "256KB", type-guid: "E6E98DA2-E22A-4D12-AB33-169E7DEAA507", filename: zeros_33sectors.bin}
+  - {name: aop_a, size: "512KB", type-guid: "D69E90A5-4CAB-0071-F6DF-AB977F141A7F", filename: aop.mbn, capsule: {backup: aop_b}}
+  - {name: tz_a, size: "4096KB", type-guid: "A053AA7F-40B8-4B1C-BA08-2F68AC71A4F4", filename: tz.mbn, capsule: {backup: tz_b}}
+  - {name: dtb_a, size: "65536KB", type-guid: "2A1A52FC-AA0B-401C-A808-5EA0F91068F8", filename: dtb.bin, capsule: {backup: dtb_b}}
+  - {name: hyp_a, size: "8192KB", type-guid: "E1A6A689-0C8D-4CC6-B4E8-55A4320FBD8A", filename: hypvm.mbn, capsule: {backup: hyp_b}}
+  - {name: devcfg_a, size: "128KB", type-guid: "F65D4B16-343D-4E25-AAFC-BE99B6556A6D", filename: devcfg_iot.mbn, capsule: {backup: devcfg_b}}
+  - {name: qupfw_a, size: "80KB", type-guid: "21D1219F-2ED1-4AB4-930A-41A16AE75F7F", filename: qupv3fw.elf, capsule: {backup: qupfw_b}}
+  - {name: uefisecapp_a, size: "2048KB", type-guid: "BE8A7E08-1B7A-4CAE-993A-D5B7FB55B3C2", filename: uefi_sec.mbn, capsule: {backup: uefisecapp_b}}
+  - {name: uefi_a, size: "8192KB", type-guid: "400FFDCD-22E0-47E7-9A23-F16ED9382388", filename: uefi.elf, capsule: {backup: uefi_b}}
+  - {name: xbl_ramdump_a, size: "2048KB", type-guid: "0382F197-E41F-4E84-B18B-0B564AEAD875", filename: XblRamdump.elf, capsule: {backup: xbl_ramdump_b}}
+  - {name: apdp_a, size: "256KB", type-guid: "E6E98DA2-E22A-4D12-AB33-169E7DEAA507", filename: zeros_33sectors.bin, capsule: {backup: apdp_b}}
   - {name: imagefv_a, size: "2048KB", type-guid: "17911177-C9E6-4372-933C-804B678E666F"}
-  - {name: multiimgoem_a, size: "32KB", type-guid: "E126A436-757E-42D0-8D19-0F362F7A62B8", filename: multi_image.mbn}
+  - {name: multiimgoem_a, size: "32KB", type-guid: "E126A436-757E-42D0-8D19-0F362F7A62B8", filename: multi_image.mbn, capsule: {backup: multiimgoem_b}}
   - {name: multiimgqti_a, size: "32KB", type-guid: "846C6F05-EB46-4C0A-A1A3-3648EF3F9D0E"}
   - {name: qweslicstore_a, size: "256KB", type-guid: "7BAB3C93-5F73-4D02-B8CB-5B9F899D29A8"}
   - {name: aop_b, size: "512KB", type-guid: "B8B27C4C-4B5B-8AB2-502F-A792B590A896", filename: aop.mbn}

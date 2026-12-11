@@ -33,25 +33,25 @@ storage:
       - {name: ddr_BACKUP, size: "80KB", type-guid: "CB198EDD-9EBD-48A1-9BB6-BB3194BF2E51"}
       - {name: ddr_BACKUP_HMAC, size: "4KB", type-guid: "5CC13258-DE5A-479A-8ECA-6B349294A5E9"}
       - {name: APDP, size: "64KB", type-guid: "E6E98DA2-E22A-4D12-AB33-169E7DEAA507"}
-      - {name: XBL_SC, size: "2300KB", type-guid: "DEA0BA2C-CBDD-4805-B4F9-F428251C3E98", filename: xbl_s.melf}
-      - {name: XBL_RAMDUMP, size: "512KB", type-guid: "0382F197-E41F-4E84-B18B-0B564AEAD875", filename: XblRamdump.xz}
-      - {name: XBL_CONFIG, size: "400KB", type-guid: "5A325AE4-4276-B66D-0ADD-3494DF27706A", filename: xbl_config.elf}
-      - {name: UEFI, size: "7168KB", type-guid: "400FFDCD-22E0-47E7-9A23-F16ED9382388", filename: uefi.elf}
-      - {name: AOP, size: "340KB", type-guid: "D69E90A5-4CAB-0071-F6DF-AB977F141A7F", filename: aop.mbn}
-      - {name: AOP_CONFIG, size: "64KB", type-guid: "3D12F234-C882-4B46-A20C-17D52C8FC03D", filename: aop_devcfg.mbn}
-      - {name: TZ, size: "8192KB", type-guid: "A053AA7F-40B8-4B1C-BA08-2F68AC71A4F4", filename: tz.mbn}
-      - {name: DEVCFG, size: "128KB", type-guid: "F65D4B16-343D-4E25-AAFC-BE99B6556A6D", filename: devcfg_iot.mbn}
-      - {name: HYP, size: "2436KB", type-guid: "E1A6A689-0C8D-4CC6-B4E8-55A4320FBD8A", filename: hypvm.mbn}
-      - {name: QUP, size: "96KB", type-guid: "21D1219F-2ED1-4AB4-930A-41A16AE75F7F", filename: qupv3fw.elf}
+      - {name: XBL_SC, size: "2300KB", type-guid: "DEA0BA2C-CBDD-4805-B4F9-F428251C3E98", filename: xbl_s.melf, capsule: {backup: XBL_SC_BACKUP}}
+      - {name: XBL_RAMDUMP, size: "512KB", type-guid: "0382F197-E41F-4E84-B18B-0B564AEAD875", filename: XblRamdump.xz, capsule: {backup: XBL_RAMDUMP_BACKUP}}
+      - {name: XBL_CONFIG, size: "400KB", type-guid: "5A325AE4-4276-B66D-0ADD-3494DF27706A", filename: xbl_config.elf, capsule: {backup: XBL_CONFIG_BACKUP}}
+      - {name: UEFI, size: "7168KB", type-guid: "400FFDCD-22E0-47E7-9A23-F16ED9382388", filename: uefi.elf, capsule: {backup: UEFI_BACKUP}}
+      - {name: AOP, size: "340KB", type-guid: "D69E90A5-4CAB-0071-F6DF-AB977F141A7F", filename: aop.mbn, capsule: {backup: AOP_BACKUP}}
+      - {name: AOP_CONFIG, size: "64KB", type-guid: "3D12F234-C882-4B46-A20C-17D52C8FC03D", filename: aop_devcfg.mbn, capsule: {backup: AOP_CONFIG_BACKUP}}
+      - {name: TZ, size: "8192KB", type-guid: "A053AA7F-40B8-4B1C-BA08-2F68AC71A4F4", filename: tz.mbn, capsule: {backup: TZ_BACKUP}}
+      - {name: DEVCFG, size: "128KB", type-guid: "F65D4B16-343D-4E25-AAFC-BE99B6556A6D", filename: devcfg_iot.mbn, capsule: {backup: DEVCFG_BACKUP}}
+      - {name: HYP, size: "2436KB", type-guid: "E1A6A689-0C8D-4CC6-B4E8-55A4320FBD8A", filename: hypvm.mbn, capsule: {backup: HYP_BACKUP}}
+      - {name: QUP, size: "96KB", type-guid: "21D1219F-2ED1-4AB4-930A-41A16AE75F7F", filename: qupv3fw.elf, capsule: {backup: QUP_BACKUP}}
       - {name: TZAPPS, size: "320KB", type-guid: "14D11C40-2A3D-4F97-882D-103A1EC09333"}
       - {name: MULTIIMGQTI, size: "32KB", type-guid: "846C6F05-EB46-4C0A-A1A3-3648EF3F9D0E"}
-      - {name: MULTIIMGOEM, size: "32KB", type-guid: "E126A436-757E-42D0-8D19-0F362F7A62B8", filename: multi_image.mbn}
-      - {name: CPUCP, size: "952KB", type-guid: "1E8615BD-6D8C-41AD-B3EA-50E8BF40E43F", filename: cpucp.elf}
-      - {name: CPUCP_DTB, size: "48KB", type-guid: "6C6018BC-4FBE-40C5-B148-4BCB1DB23748", filename: cpucp_dtbs.elf}
-      - {name: SHRM, size: "128KB", type-guid: "CB74CA22-2F0D-4B82-A1D6-C4213F348D73", filename: shrm.elf}
-      - {name: ADSP_UEFI, size: "1332KB", type-guid: "F8DEAFAD-B9E5-4873-8C80-68B6B72699C7", filename: adsp_lite.lzma}
-      - {name: ADSP_UEFI_DTB, size: "96KB", type-guid: "7A0BB5BE-5451-4000-83DB-CC10E0C18401", filename: adsp_dtbs.elf}
-      - {name: ImageFv, size: "136KB", type-guid: "17911177-C9E6-4372-933C-804B678E666F", filename: imagefv.elf}
+      - {name: MULTIIMGOEM, size: "32KB", type-guid: "E126A436-757E-42D0-8D19-0F362F7A62B8", filename: multi_image.mbn, capsule: {backup: MULTIIMGOEM_BACKUP}}
+      - {name: CPUCP, size: "952KB", type-guid: "1E8615BD-6D8C-41AD-B3EA-50E8BF40E43F", filename: cpucp.elf, capsule: {backup: CPUCP_BACKUP}}
+      - {name: CPUCP_DTB, size: "48KB", type-guid: "6C6018BC-4FBE-40C5-B148-4BCB1DB23748", filename: cpucp_dtbs.elf, capsule: {backup: CPUCP_DTB_BACKUP}}
+      - {name: SHRM, size: "128KB", type-guid: "CB74CA22-2F0D-4B82-A1D6-C4213F348D73", filename: shrm.elf, capsule: {backup: SHRM_BACKUP}}
+      - {name: ADSP_UEFI, size: "1332KB", type-guid: "F8DEAFAD-B9E5-4873-8C80-68B6B72699C7", filename: adsp_lite.lzma, capsule: {backup: ADSP_UEFI_BACKUP}}
+      - {name: ADSP_UEFI_DTB, size: "96KB", type-guid: "7A0BB5BE-5451-4000-83DB-CC10E0C18401", filename: adsp_dtbs.elf, capsule: {backup: ADSP_UEFI_DTB_BACKUP}}
+      - {name: ImageFv, size: "136KB", type-guid: "17911177-C9E6-4372-933C-804B678E666F", filename: imagefv.elf, capsule: {backup: ImageFv_BACKUP}}
       - {name: APDP_BACKUP, size: "64KB", type-guid: "110F198D-8174-4193-9AF1-5DA94CDC59C9"}
       - {name: XBL_SC_BACKUP, size: "2300KB", type-guid: "7A3DF1A3-A31A-454D-BD78-DF259ED486BE", filename: xbl_s.melf}
       - {name: XBL_RAMDUMP_BACKUP, size: "512KB", type-guid: "FF608BF6-AEDF-4084-BEC5-C92AB4E4534D", filename: XblRamdump.xz}
@@ -76,11 +76,11 @@ storage:
       - {name: qweslicstore, size: "256KB", type-guid: "7BAB3C93-5F73-4D02-B8CB-5B9F899D29A8"}
       - {name: qweslicstore_BACKUP, size: "256KB", type-guid: "225AF6E5-C009-4B6F-A240-625D1510D1FF"}
       - {name: emac, size: "512KB", type-guid: "e7e5eff9-d224-4eb3-8f0b-1d2a4be18665"}
-      - {name: dtb, size: "4096KB", type-guid: "2A1A52FC-AA0B-401C-A808-5EA0F91068F8", filename: dtb.bin}
+      - {name: dtb, size: "4096KB", type-guid: "2A1A52FC-AA0B-401C-A808-5EA0F91068F8", filename: dtb.bin, capsule: {backup: dtb_BACKUP}}
       - {name: dtb_BACKUP, size: "4096KB", type-guid: "A166F11A-2B39-4FAA-B7E7-F8AA080D0587", filename: dtb.bin}
-      - {name: uefi_dtb, size: "64KB", type-guid: "C84D3B5E-EF34-4FA4-8118-30EAE18D3FA6", filename: uefi_dtbs.xz}
+      - {name: uefi_dtb, size: "64KB", type-guid: "C84D3B5E-EF34-4FA4-8118-30EAE18D3FA6", filename: uefi_dtbs.xz, capsule: {backup: uefi_dtb_BACKUP}}
       - {name: uefi_dtb_BACKUP, size: "64KB", type-guid: "5F7D760A-3EF5-4AA5-B915-69A4ECAAE662", filename: uefi_dtbs.xz}
-      - {name: uefisecapp, size: "220KB", type-guid: "BE8A7E08-1B7A-4CAE-993A-D5B7FB55B3C2", filename: uefi_sec.mbn}
+      - {name: uefisecapp, size: "220KB", type-guid: "BE8A7E08-1B7A-4CAE-993A-D5B7FB55B3C2", filename: uefi_sec.mbn, capsule: {backup: uefisecapp_BACKUP}}
       - {name: uefisecapp_BACKUP, size: "220KB", type-guid: "538CBDBA-D4A4-4438-A466-D7B356FAC165", filename: uefi_sec.mbn}
   - type: ufs
     grow-last-partition: true
