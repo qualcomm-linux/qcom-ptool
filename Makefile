@@ -60,7 +60,7 @@ $(UDEV_RULES): $(wildcard platforms/*.yaml) $(YAML_SHARED) \
 lint:
 	$(RUN) ruff check qcom_ptool
 	$(RUN) mypy qcom_ptool
-	$(RUN) pymarkdown scan $(wildcard *.md)
+	$(RUN) pymarkdown scan $(wildcard *.md) docs/format.md
 
 unit-test:
 	$(RUN) pytest
