@@ -15,7 +15,7 @@ storage:
 # SoC part of contents.xml: chip identity and boot-chain firmware.
 contents:
   chip: NORD
-  additional-chipids: [SA8797P, QAM8797P]
+  additional-chipids: [SA8797P, QAM8797P, IQ10800MD]
   common:
     - device-programmer: {file: qsahara_device_programmer.xml, attributes: {cmm_file_var: "FIREHOSE_DDR_ELF"}}
     - download: {file: tme_config.elf, attributes: {qsahara_image_id: "61"}}
