@@ -163,6 +163,8 @@ def _partition_from_node(
         entry["filename"] = str(node["filename"])
     if "sparse" in node:
         entry["sparse"] = _bool_str(node["sparse"])
+    if "capsule" in node:
+        entry["capsule_backup"] = str(node["capsule"]["backup"])
     check_ab_scheme(entry, {e: y for y, e in _AB_FIELDS.items() if y in node})
     if entry["label"] in image_map:
         entry["filename"] = image_map[entry["label"]]

@@ -12,6 +12,7 @@ storage gets the zero-filled images the wipe files write and one
 
 from __future__ import annotations
 
+import contextlib
 import os
 import random
 from xml.etree.ElementTree import Element
@@ -36,6 +37,17 @@ def _write(outdir: str, name: str, data: bytes | Element) -> None:
     else:
         with open(path, "wb") as f:
             f.write(data)
+
+
+def write_xml(outdir: str, name: str, root: Element) -> None:
+    """Write an XML document the way the firehose files are written."""
+    _write(outdir, name, root)
+
+
+def remove_file(outdir: str, name: str) -> None:
+    """Remove a file a build no longer writes, if an earlier one left it."""
+    with contextlib.suppress(FileNotFoundError):
+        os.remove(os.path.join(outdir, name))
 
 
 def write_storage(

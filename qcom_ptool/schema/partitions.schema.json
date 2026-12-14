@@ -128,6 +128,18 @@
                     "sparse": {
                         "type": "boolean"
                     },
+                    "capsule": {
+                        "description": "Marks a partition a firmware update capsule can update, with the name of its backup partition.",
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": ["backup"],
+                        "properties": {
+                            "backup": {
+                                "type": "string",
+                                "minLength": 1
+                            }
+                        }
+                    },
                     "lun": {
                         "description": "Physical partition / LUN index (mandatory for multi-LUN UFS).",
                         "type": "integer",
