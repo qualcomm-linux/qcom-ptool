@@ -10,3 +10,5 @@ flavors:
   - flavors/talos-ufs.yaml
   - flavor: flavors/talos-cdt-emmc.yaml
     name: iq-615-evk-emmc
+  - flavor: flavors/talos-cdt-sdcard.yaml
+    name: iq-615-evk-sdcard
