@@ -31,7 +31,7 @@ DiskParams = dict[str, str]
 # Expected keys: label, size_in_kb, type, bootable, readonly, filename, sparse,
 # active, successful, unbootable. Optional keys: priority, triesremaining,
 # attributes, uniqueguid, gptprio_priority, gptprio_tries_left,
-# gptprio_successful.
+# gptprio_successful, capsule_backup.
 # See PARTITION_ENTRY_DEFAULTS for the canonical set.
 PartitionEntry = dict[str, str]
 

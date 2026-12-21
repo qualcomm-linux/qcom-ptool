@@ -34,6 +34,13 @@
                     "gptprio-successful": {"type": "boolean"},
                     "unique-guid": {"type": "string", "pattern": "^[0-9A-Fa-f]{8}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{12}$"},
                     "sparse": {"type": "boolean"},
+                    "capsule": {
+                        "description": "Marks a partition a firmware update capsule can update, with the name of its backup partition.",
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": ["backup"],
+                        "properties": {"backup": {"type": "string", "minLength": 1}}
+                    },
                     "lun": {"type": "integer", "minimum": 0},
                     "phys-part": {"type": "integer", "minimum": 0}
                 }

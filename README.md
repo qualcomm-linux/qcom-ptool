@@ -1,9 +1,10 @@
 # qcom-ptool
 
 qcom-ptool generates the GPT partition tables and flashing artifacts
-(rawprogram/patch XML, GPT images, contents.xml) for Qualcomm SoCs from the
-YAML board, flavor and platform descriptions under `platforms/`. It is used
-by [meta-qcom](https://github.com/qualcomm-linux/meta-qcom) (Yocto) and
+(rawprogram/patch XML, GPT images, contents.xml, FvUpdate.xml) for Qualcomm
+SoCs from the YAML board, flavor and platform descriptions under
+`platforms/`. It is used by
+[meta-qcom](https://github.com/qualcomm-linux/meta-qcom) (Yocto) and
 [qcom-deb-images](https://github.com/qualcomm-linux/qcom-deb-images)
 (Debian). The partition GUIDs, names and size budgets support these boot
 flows:
@@ -27,11 +28,13 @@ qcom-ptool gen_udev_rules platforms/ [-o 55-qcom-raw-partitions-noblkid.rules]
 ```
 
 `build` writes the GPT and flashing artifacts of every storage a
-configuration flashes, plus its `contents.xml`. `-m name=file,...`
-overrides the image file of the named partitions, `--build-id`
-records a build id in `contents.xml`, and `-v` prints the partition
-table of every storage. `show` takes the same arguments
-and prints the resolved configurations as YAML, or with `-o` the
+configuration flashes, plus its `contents.xml`, and an `FvUpdate.xml`
+for partitions marked as updatable by a capsule, see
+[Firmware update capsules](docs/format.md#firmware-update-capsules).
+`-m name=file,...` overrides the image file of the named partitions,
+`--build-id` records a build id in `contents.xml`, and `-v` prints the
+partition table of every storage. `show` takes the same arguments and
+prints the resolved configurations as YAML, or with `-o` the
 directories and files `build -o` would write. `qcom-ptool <subcommand> -h`
 lists the options of a subcommand.
 

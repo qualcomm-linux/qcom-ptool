@@ -50,10 +50,10 @@ partitions:
   - {name: SECDATA, size: "28KB", type-guid: "76CFC7EF-039D-4E2C-B81E-4DD8C2CB2A93"}
   - {name: ddr_debug, size: "2160KB", type-guid: "2D58205E-BA35-4BF9-B6C1-C6FDC80A373B"}
   - {name: APDP, size: "64KB", type-guid: "E6E98DA2-E22A-4D12-AB33-169E7DEAA507"}
-  - {name: XBL_SC, size: "2520KB", type-guid: "DEA0BA2C-CBDD-4805-B4F9-F428251C3E98", filename: xbl_s.melf}
-  - {name: BOOT_FW1, size: "16500KB", type-guid: "CD6CDFAB-B3F7-46C6-BFFE-1A1D2B8B7BA0", filename: bootfw1.bin}
-  - {name: BOOT_FW2, size: "6200KB", type-guid: "FA99213C-D1C9-4EA7-8689-EBC1C3EFAB7E", filename: bootfw2.bin}
-  - {name: dtb_a, size: "2048KB", type-guid: "2A1A52FC-AA0B-401C-A808-5EA0F91068F8", filename: dtb.bin}
+  - {name: XBL_SC, size: "2520KB", type-guid: "DEA0BA2C-CBDD-4805-B4F9-F428251C3E98", filename: xbl_s.melf, capsule: {backup: XBL_SC_BACKUP}}
+  - {name: BOOT_FW1, size: "16500KB", type-guid: "CD6CDFAB-B3F7-46C6-BFFE-1A1D2B8B7BA0", filename: bootfw1.bin, capsule: {backup: BOOT_FW1_BACKUP}}
+  - {name: BOOT_FW2, size: "6200KB", type-guid: "FA99213C-D1C9-4EA7-8689-EBC1C3EFAB7E", filename: bootfw2.bin, capsule: {backup: BOOT_FW2_BACKUP}}
+  - {name: dtb_a, size: "2048KB", type-guid: "2A1A52FC-AA0B-401C-A808-5EA0F91068F8", filename: dtb.bin, capsule: {backup: dtb_b}}
   - {name: APDP_BACKUP, size: "64KB", type-guid: "110F198D-8174-4193-9AF1-5DA94CDC59C9"}
   - {name: XBL_SC_BACKUP, size: "2520KB", type-guid: "7A3DF1A3-A31A-454D-BD78-DF259ED486BE", filename: xbl_s.melf}
   - {name: BOOT_FW1_BACKUP, size: "16500KB", type-guid: "08E98E12-0ACF-4D3F-B881-E7A2D87949DF", filename: bootfw1.bin}
