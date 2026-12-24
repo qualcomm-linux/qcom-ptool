@@ -1,0 +1,13 @@
+# Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+# SPDX-License-Identifier: BSD-3-Clause
+#
+# Talos SD card layout: single partition list with CDT before HLOS.
+storage:
+  - type: emmc
+    grow-last-partition: true
+    phys-parts:
+      - phys-part: 0        # last partition (rootfs) grows
+        partitions:
+          - include: firmware/talos-emmc.yaml
+          - {name: cdt, size: "4KB", type-guid: "A19F205F-CCD8-4B6D-8F1E-2D9BC24CFFB1", filename: cdt.bin}
+          - include: hlos/talos-emmc-hlos.yaml
